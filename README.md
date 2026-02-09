@@ -51,6 +51,13 @@ The seed script runs automatically on application startup
 ```Bash
 pnpm run start:dev
 ```
+## 📖 API Documentation & Testing
+This project includes a fully interactive Swagger (OpenAPI) interface. This is the recommended way to explore the API, as it provides detailed schema definitions and allows you to execute requests directly from the browser.
+
+### Accessing the UI
+1. Ensure the application is running (pnpm run start:dev).
+
+2. Navigate to: http://localhost:3000/swagger.
 
 ## 🛠 Technical Stack
 Framework: NestJS (Node.js)
@@ -73,8 +80,6 @@ By testing the full request-response cycle, we verify that business rules—such
 
 ## 🚀 Future Improvements
 To move this service toward a production-ready enterprise environment, the following enhancements are proposed:
-
-- API Documentation: Integrate Swagger (OpenAPI) to provide interactive documentation and enable automated client-side service generation.
 
 - Observability: Implement a service like Prometheus or Sentry to monitor errors a tracing in general.
 
