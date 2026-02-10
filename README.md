@@ -24,10 +24,17 @@ Behavior: Attempting to create a second investment for the same investor in the 
 
 ### Setup
 Create your local environment file:
-```Bash
+
+```bash
 cp .env.template .env
 ```
-(The project is configured to use the defaults in the template for a seamless experience.)
+
+The `.env.template` file contains sensible defaults so you can get up and running immediately.
+If you want to customise your setup (for example, changing the database user, password, port, or database name),
+edit the newly created `.env` file directly.
+
+The only required variable is `DATABASE_URL`. If you change individual fields such as `DB_USER` or `DB_PASSWORD`,
+make sure `DATABASE_URL` is updated accordingly so they stay in sync.
 
 Start the Database:
 
@@ -45,7 +52,15 @@ pnpm install
 pnpm dlx prisma generate
 pnpm dlx prisma migrate dev
 ```
-The seed script runs automatically on application startup
+The seed script runs automatically on application startup.
+
+Note on seeding strategy:
+Seeding is executed at application bootstrap instead of via a standalone Prisma seed script.
+This is an intentional design choice due to persistent module system conflicts (ESM vs CJS)
+when running the seed in isolation with Prisma and ts-node. By running the seed through the
+NestJS application context, we reuse the same runtime configuration, dependency injection,
+and PrismaService used in production, avoiding environment and module-resolution issues
+while keeping the seed logic deterministic and maintainable.
 ### Run the App:
 
 ```Bash
